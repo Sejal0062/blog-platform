@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="d-flex align-items-center justify-content-between flex-wrap mb-3">
+    <h2 class="mb-1">
+        Recent Posts
+        {% if query %}<small class="text-muted fs-6 ms-2">— results for "{{ query }}"</small>{% endif %}
+        {% if tag is defined and tag %}<small class="text-muted fs-6 ms-2">— tagged "{{ tag.name }}"</small>{% endif %}
+    </h2>
+    {% if categories %}
+    <div class="d-flex flex-wrap gap-1">
+        <a href="{{ url_for('index') }}" class="btn btn-sm {% if not selected_category %}btn-dark{% else %}btn-outline-dark{% endif %}">All</a>
+        {% for cat in categories %}
+        <a href="{{ url_for('index', category=cat.id) }}" class="btn btn-sm {% if selected_category == cat.id %}btn-dark{% else %}btn-outline-dark{% endif %}">{{ cat.name }}</a>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+<div class="row">
+    {% for post in posts %}
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                {% if post.category %}
+                <span class="badge bg-secondary mb-1">{{ post.category.name }}</span>
+                {% endif %}
+                <h4 class="card-title">
+                    <a href="{{ url_for('post_detail', id=post.id) }}" class="text-decoration-none text-dark">
+                        {{ post.title }}
+                    </a>
+                </h4>
+                <p class="text-muted small">
+                    {{ post.date_posted.strftime('%B %d, %Y') }}
+                    &bull; {{ post.views }} views
+                    &bull; {{ post.comments | length }} comments
+                </p>
+                {% if post.tags %}
+                <div class="mb-2">
+                    {% for tag in post.tags %}
+                    <a href="{{ url_for('posts_by_tag', name=tag.name) }}" class="badge bg-light text-dark border me-1 text-decoration-none">#{{ tag.name }}</a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <a href="{{ url_for('post_detail', id=post.id) }}" class="btn btn-primary btn-sm">Read More</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col"><p class="text-muted">No posts found.</p></div>
+    {% endfor %}
+</div>
+
+{% endblock %}

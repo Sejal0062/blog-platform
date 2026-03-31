@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2 class="mb-4">Manage Categories</h2>
+
+        <form method="POST" class="d-flex gap-2 mb-4">
+            {{ form.hidden_tag() }}
+            {{ form.name(class="form-control", placeholder="New category name") }}
+            <button type="submit" class="btn btn-primary">Add</button>
+        </form>
+
+        {% if categories %}
+        <ul class="list-group">
+            {% for cat in categories %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ cat.name }}
+                <span class="badge bg-secondary">{{ cat.posts | length }} posts</span>
+                <form method="POST" action="{{ url_for('delete_category', id=cat.id) }}" class="ms-2">
+                    {{ form.hidden_tag() }}
+                    <button type="submit" class="btn btn-danger btn-sm"
+                        onclick="return confirm('Delete category \'{{ cat.name }}\'?')">Delete</button>
+                </form>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-muted">No categories yet. Add one above.</p>
+        {% endif %}
+
+        <div class="mt-4">
+            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-sm">&larr; Back to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
