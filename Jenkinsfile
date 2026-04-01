@@ -2,11 +2,7 @@ pipeline {
     agent any
 
     stages {
-        stage('Clone Repo') {
-            steps {
-                git 'https://github.com/Sejal0062/blog-platform.git'
-            }
-        }
+        
 
         stage('Build Docker Image') {
             steps {
